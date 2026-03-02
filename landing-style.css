@@ -1,0 +1,225 @@
+:root {
+    --main-dark: #061E29;
+    --medium-cyan: #0a3d4d;
+    --light-cyan: #136a7a;
+    --accent-green: #38a169;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+
+body {
+    background: linear-gradient(135deg, var(--main-dark) 0%, var(--medium-cyan) 40%, var(--light-cyan) 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+/* اللوجو المائي الكبير الشفاف */
+.bg-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22vw;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03); /* شفافية 3% فقط */
+    z-index: 0;
+    pointer-events: none;
+    letter-spacing: -5px;
+}
+
+/* الهيدر */
+.main-header {
+    padding: 30px 5%;
+    position: relative;
+    z-index: 10;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* هذا السطر يسمح للعناصر بالنزول لسطر جديد بدل الاختفاء */
+    gap: 10px;       /* مسافة بين اللوجو والروابط عند النزول لسطر جديد */
+}
+
+/* إضافة تنسيق للروابط لضمان ظهورها في الموبايل */
+@media (max-width: 768px) {
+    .nav-links {
+        display: flex !important; /* إجبار الروابط على الظهور */
+        justify-content: center;
+        width: 100%;             /* تجعل الروابط تأخذ عرض الشاشة بالكامل */
+        order: 3;                /* تضع الروابط في سطر منفصل أسفل اللوجو وزر Login */
+        margin-top: 10px;
+    }
+    
+    .nav-links a {
+        font-size: 12px;         /* تصغير الخط ليناسب المساحة */
+        padding: 5px;
+    }
+}
+
+.logo { font-size: 26px; font-weight: bold; }
+.logo span { color: var(--accent-green); }
+
+.nav-links { display: flex; list-style: none; gap: 35px; }
+.nav-links a { color: white; text-decoration: none; font-size: 13px; opacity: 0.7; transition: 0.3s; font-weight: 500; }
+.nav-links a.active, .nav-links a:hover { opacity: 1; color: var(--accent-green); }
+
+/* زر اللوج إن في الهيدر */
+.login-btn-outline {
+    border: 1px solid white;
+    padding: 6px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    transition: 0.3s;
+}
+.login-btn-outline:hover { background: white; color: var(--main-dark); }
+
+/* المحتوى المركزي */
+.welcome-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 5;
+}
+
+.main-title {
+    font-size: 90px;
+    font-weight: 800;
+    letter-spacing: 12px;
+    margin-bottom: 15px;
+}
+
+.sub-text {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 35px;
+    opacity: 0.7;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 35px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.btn-primary:hover { background: var(--accent-green); border-color: var(--accent-green); transform: translateY(-3px); }
+
+/* الأيقونات الجانبية */
+.side-social {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.side-social a { color: white; opacity: 0.5; font-size: 16px; transition: 0.3s; }
+.side-social a:hover { opacity: 1; color: var(--accent-green); }
+
+
+
+
+
+
+
+/* --- إعدادات الشاشات الصغيرة (الموبايل والتابلت) --- */
+@media (max-width: 992px) {
+    
+    /* 2. الصفحة الرئيسية (WELCOME) */
+    .main-title {
+        font-size: 50px; /* تصغير كلمة WELCOME */
+        letter-spacing: 5px;
+        .main-title{transform: translateY(-30px); } /*تحريك العنصر دون التأثير علي العناصر المحيطة به */
+
+    }
+
+    .sub-text {
+        font-size: 14px;
+        padding: 0 20px;
+    }
+
+    .bg-watermark {
+    position: absolute;
+    top: 53%; /* التوسط من الأعلى */
+    left: 50%; /* التوسط من اليسار */
+    transform: translate(-50%, -50%); /* لضمان السنترة الدقيقة */
+    font-size: 20vw; /* حجم يتناسب مع عرض الشاشة */
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.05); /* شفافية بسيطة جداً */
+    z-index: 0; /* ليكون خلف المحتوى */
+    white-space: nowrap; /* لمنع الكلمة من الانقسام لسطرين */
+    pointer-events: none; /* لكي لا يعيق الضغط على الأزرار */
+    user-select: none; /* لمنع تحديد النص بالماوس */
+}
+
+    /* 3. صفحة اتصل بنا (Contact Us) */
+    .content-wrapper {
+        grid-template-columns: 1fr; /* جعل النصوص والكارت تحت بعض بدل جنب بعض */
+        gap: 30px;
+        text-align: center;
+    }
+
+    .hero-text {
+        order: 2; /* وضع النصوص تحت الكارت في الموبايل */
+        text-align: center;
+    }
+
+    .form-container {
+        order: 1; /* جعل الفورم تظهر أولاً */
+        width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: 28px;
+    }
+
+    .contact-info-row {
+        flex-direction: column; /* ترتيب الايميل والتليفون تحت بعض */
+        align-items: center;
+    }
+
+    .input-row {
+        flex-direction: column; /* جعل الاسم الأول واسم العائلة تحت بعض */
+        gap: 0;
+    }
+
+    /* 4. الفوتر (Footer) */
+    .footer-grid {
+        grid-template-columns: 1fr; /* ترتيب أعمدة الفوتر تحت بعض */
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footer-social, .social-icons {
+        justify-content: center; /* تجميع الأيقونات في المنتصف */
+    }
+}
+
+/* --- تعديلات إضافية للشاشات الصغيرة جداً (أقل من 480px) --- */
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 40px;
+    }
+    
+    .glass-card {
+        padding: 20px; /* تقليل الحواف الداخلية للكارت */
+    }
+
+    .btn-primary, .submit-btn {
+        width: 100%; /* جعل الأزرار تأخذ عرض الشاشة بالكامل */
+    }
+}
