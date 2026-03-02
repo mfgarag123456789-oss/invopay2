@@ -23,6 +23,31 @@ body {
     position: relative;
     z-index: 10;
 }
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* للسماح بالعناصر بالنزول لسطر جديد لو المساحة ضيقة */
+    padding: 10px 5%;
+}
+
+/* تنسيق خاص للموبايل فقط لترتيب الروابط */
+@media (max-width: 768px) {
+    .nav-links {
+        order: 3; /* تجعل الروابط تظهر في سطر جديد تحت اللوجو */
+        width: 100%;
+        justify-content: center;
+        margin-top: 15px;
+        gap: 15px; /* تقليل المسافة بين الكلمات لتناسب العرض */
+    }
+    
+    .nav-links a {
+        font-size: 11px; /* تصغير الخط قليلاً في الموبايل */
+    }
+}
+
+
+
 
 .nav-container {
     display: flex;
@@ -46,6 +71,11 @@ body {
         font-size: 12px;         /* تصغير الخط ليناسب المساحة */
         padding: 5px;
     }
+
+    .nav-links a {
+    white-space: nowrap; /* هذا السطر يمنع الكلمة من الانقسام لسطرين */
+}
+
 }
 
 .logo { font-size: 26px; font-weight: bold; }

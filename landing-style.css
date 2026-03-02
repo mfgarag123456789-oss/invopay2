@@ -37,6 +37,12 @@ body {
     z-index: 10;
 }
 
+
+.nav-links a {
+    white-space: nowrap; /* هذا السطر يمنع الكلمة من الانقسام لسطرين */
+}
+
+
 .nav-container {
     display: flex;
     justify-content: space-between;
